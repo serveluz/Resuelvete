@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light"/>
+<link rel="icon" href="data:,"/>
+<title>Problemas con Sabios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#0b5fa5; --azul2:#083b66; --azul-claro:#e8f3fc;
+  --verde:#14b57f; --verde2:#0a8a5f; --verde-claro:#e6f8f0;
+  --tinta:#102a3d; --suave:#5a7285; --borde:#d3e6ef;
+  --amarillo:#ffc93c; --coral:#ff6b5e; --fondo:#f2f9f7;
+  --radio:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Nunito',system-ui,sans-serif;background:var(--fondo);color:var(--tinta);-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.baloo{font-family:'Baloo 2',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer;min-height:48px}
+img{max-width:100%}
+
+/* ---------- HERO ---------- */
+.hero{background:linear-gradient(135deg,var(--azul2) 0%,var(--azul) 45%,var(--verde2) 100%);color:#fff;padding:24px 18px 26px;text-align:center;position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{width:220px;height:220px;top:-90px;left:-60px}
+.hero::after{width:280px;height:280px;bottom:-150px;right:-80px}
+.hero .perla{font-size:44px;line-height:1}
+.hero h1{margin:6px 0 4px;font-size:clamp(30px,7vw,46px);line-height:1.05;text-shadow:0 3px 0 rgba(0,0,0,.15)}
+.hero p{margin:0 auto;max-width:520px;font-weight:700;opacity:.95;font-size:16.5px;line-height:1.45;position:relative;z-index:1}
+
+.wrap{max-width:1080px;margin:0 auto;padding:18px 14px 40px}
+.intro{text-align:center;max-width:680px;margin:4px auto 18px}
+.intro h2{margin:0 0 4px;font-size:26px;color:var(--azul2)}
+.intro p{margin:0;color:var(--suave);font-weight:700;line-height:1.5}
+
+/* ---------- EQUIPOS (tarjetas base) ---------- */
+.tipo-chip{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:900;margin-top:5px}
+.t-genios{background:#dbeafe;color:#1d4ed8}.t-magos{background:#ede9fe;color:#6d28d9}
+.t-profetas{background:#fef3c7;color:#92400e}.t-apostoles{background:#cffafe;color:#0e7490}
+.t-empresarios{background:#d1fae5;color:#047857}
+.r-genios{background:#bfdbfe}.r-magos{background:#ddd6fe}.r-profetas{background:#fde68a}
+.r-apostoles{background:#a5f3fc}.r-empresarios{background:#a7f3d0}
+
+.animal{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,var(--verde-claro),var(--azul-claro));border:2.5px dashed var(--verde);border-radius:18px;padding:12px;margin-top:12px}
+.animal .a-foto{font-size:46px;background:#fff;width:70px;height:70px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;border:3px solid var(--verde)}
+.animal b{font-family:'Baloo 2';font-size:17px}
+.animal p{margin:2px 0 0;font-size:13.5px;font-weight:700;color:#33566e;line-height:1.4}
+.animal .a-tag{font-size:11px;font-weight:900;letter-spacing:.05em;color:var(--verde2);text-transform:uppercase}
+
+.btn-elegir{width:100%;margin-top:14px;border:none;border-radius:16px;padding:15px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--azul),var(--verde2));box-shadow:0 5px 0 #063b5e;transition:transform .08s}
+.btn-elegir:active{transform:translateY(3px);box-shadow:0 2px 0 #063b5e}
+
+/* ---------- ASISTENTE: ELEGIR EQUIPO PASO A PASO ---------- */
+.wizard-bar{display:flex;gap:6px;max-width:520px;margin:0 auto 8px}
+.wizard-bar i{flex:1;height:10px;border-radius:99px;background:#dcebf2}
+.wizard-bar i.hecho{background:linear-gradient(90deg,var(--azul),var(--verde))}
+.wizard-paso-txt{text-align:center;font-weight:900;color:var(--verde2);font-size:14px;margin:0 0 2px;text-transform:uppercase;letter-spacing:.05em}
+.wizard-titulo{text-align:center;font-size:clamp(24px,5.5vw,32px);color:var(--azul2);margin:0 0 16px;font-family:'Baloo 2'}
+.wizard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;max-width:920px;margin:0 auto}
+.sabio-opcion{border:3px solid var(--borde);border-radius:20px;background:#fff;padding:18px 12px 16px;text-align:center;box-shadow:0 5px 0 rgba(11,95,165,.08);transition:border-color .12s,transform .08s;width:100%}
+.sabio-opcion:hover{border-color:var(--verde)}
+.sabio-opcion:active{transform:translateY(3px)}
+.sabio-opcion .retrato{width:92px;height:92px;margin:0 auto 8px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:52px;border:3px solid #fff;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.sabio-opcion h4{margin:0 0 8px;font-size:18px;line-height:1.15;font-family:'Baloo 2';color:var(--tinta)}
+.sabio-opcion .don{display:inline-block;background:var(--azul-claro);color:var(--azul2);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:900;line-height:1.3}
+.sabio-opcion .don b{color:var(--verde2)}
+.sabio-fijo{cursor:default}
+.sabio-fijo:hover{border-color:var(--borde)}
+.sabio-fijo:active{transform:none}
+.wizard-nav{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+
+/* ---------- JUEGO ---------- */
+#screen-game,#screen-final{display:none}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.hud .dato{background:#fff;border:2.5px solid var(--borde);border-radius:16px;padding:8px 6px;text-align:center}
+.hud .dato b{display:block;font-family:'Baloo 2';font-size:19px;color:var(--azul2);line-height:1.15}
+.hud .dato span{font-size:11px;font-weight:900;color:var(--suave);text-transform:uppercase;letter-spacing:.04em}
+.progreso{height:14px;background:#e2eef2;border-radius:99px;overflow:hidden;border:2px solid var(--borde)}
+.progreso i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--azul),var(--verde));transition:width .4s}
+.etapa{font-weight:900;color:var(--verde2);font-size:14px;margin:8px 2px 12px}
+
+.consejo{background:#fff;border:3px solid var(--borde);border-radius:20px;padding:12px;margin-bottom:14px}
+.consejo h3{margin:0 0 8px;font-size:17px;color:var(--azul2)}
+.leyenda{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 10px}
+.leyenda span{border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:900}
+.leyenda .l-vida{background:var(--verde-claro);color:var(--verde2);border:2px solid #bfe9d6}
+.leyenda .l-reto{background:#fff3d6;color:#8a5a00;border:2px solid #f0d48a}
+.leyenda .l-libre{background:var(--azul-claro);color:var(--azul2);border:2px solid #bcd9ee}
+.sabios{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.sabio{border:2.5px solid var(--borde);background:#fbfefd;border-radius:16px;padding:9px 6px;text-align:center}
+.sabio .retrato{font-size:42px;line-height:1.1}
+.sabio b{display:block;font-size:13.5px;line-height:1.15}
+.sabio .elegidas{font-size:12px;font-weight:900;color:var(--verde2);margin-top:3px}
+.sabio .elegidas.cero{color:var(--suave)}
+.animal-btn{width:100%;margin-top:10px;border:2.5px solid var(--verde2);background:var(--verde-claro);color:#075c3e;border-radius:14px;padding:12px;font-weight:900;font-size:15px}
+.animal-btn:disabled{opacity:.5;cursor:not-allowed}
+
+.tarjeta-acertijo{background:#fff;border:3px solid var(--azul);border-radius:24px;padding:16px;box-shadow:0 8px 0 rgba(11,95,165,.12)}
+.escena{border:3px solid var(--borde);border-radius:18px;overflow:hidden;line-height:0;margin-bottom:12px;background:#eaf6fb}
+.escena svg{width:100%;height:auto;display:block}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:8px}
+.tag{border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:900}
+.tag.cat{background:var(--azul);color:#fff}
+.tag.vida{background:var(--verde-claro);color:var(--verde2);border:2px solid #bfe9d6}
+.tag.reto{background:#fff3d6;color:#8a5a00;border:2px solid #f0d48a}
+.pregunta{font-family:'Baloo 2';font-size:clamp(21px,4.8vw,27px);line-height:1.25;margin:2px 0 4px;color:var(--azul2)}
+.situacion{font-size:16.5px;font-weight:700;line-height:1.45;color:#33566e;margin:0 0 14px}
+.opciones{display:grid;gap:10px}
+@media (min-width:760px){.opciones{grid-template-columns:1fr 1fr}.opcion:last-child{grid-column:1/-1}}
+.opcion{text-align:left;border:3px solid var(--borde);background:#fbfefd;border-radius:18px;padding:12px 14px;font-size:15.5px;font-weight:700;color:var(--tinta);line-height:1.4;min-height:56px}
+.opcion .sol-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.opcion .sol-foto{width:54px;height:54px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.opcion .sol-nombre{font-family:'Baloo 2';font-size:17px;color:var(--azul2);line-height:1.1}
+.opcion .sol-tools{font-size:19px;letter-spacing:2px}
+.opcion .sol-txt{display:block}
+.opcion:hover{border-color:var(--azul)}
+.opcion.elegida{border-color:var(--verde);background:var(--verde-claro)}
+.opcion:disabled{cursor:default;opacity:.95}
+.feedback{display:none;margin-top:14px;border-radius:16px;padding:14px;font-weight:700;line-height:1.5;font-size:15px}
+.feedback.ok{display:block;background:var(--verde-claro);border:2.5px solid var(--verde)}
+.feedback .voz{margin-top:8px;background:rgba(255,255,255,.75);border-radius:12px;padding:9px 11px;font-size:14px}
+.hab-chip{display:inline-block;margin-top:9px;background:var(--azul);color:#fff;border-radius:999px;padding:6px 13px;font-weight:900;font-size:13.5px}
+.btn-siguiente{display:none;width:100%;margin-top:12px;border:none;border-radius:16px;padding:15px;font-size:18px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--verde2),var(--azul));box-shadow:0 5px 0 #063b5e}
+.btn-siguiente.ver{display:block}
+.pista-box{display:none;margin-top:12px;background:#fff8db;border:2.5px dashed #e5b93c;border-radius:14px;padding:12px;font-weight:800;font-size:15px;line-height:1.45}
+.pista-box.ver{display:block}
+
+/* final */
+.final-card{background:#fff;border:3px solid var(--verde);border-radius:26px;padding:26px 18px;text-align:center;box-shadow:0 8px 0 rgba(20,181,127,.15)}
+.final-card .trofeo{font-size:60px}
+.final-card h2{margin:4px 0;font-size:30px;color:var(--azul2)}
+.final-score{font-family:'Baloo 2';font-size:52px;color:var(--verde2);line-height:1}
+.final-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:440px;margin:16px auto}
+.final-grid .dato{background:var(--azul-claro);border-radius:14px;padding:10px 6px}
+.final-grid b{display:block;font-size:20px;font-family:'Baloo 2';color:var(--azul2)}
+.final-grid span{font-size:11.5px;font-weight:900;color:var(--suave);text-transform:uppercase}
+.btn-grande{border:none;border-radius:16px;padding:15px 22px;font-size:17px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--azul),var(--verde2));box-shadow:0 5px 0 #063b5e;margin:5px}
+.btn-sec{background:#fff;color:var(--azul2);border:3px solid var(--azul);box-shadow:none}
+.perfil{text-align:left;max-width:480px;margin:16px auto;background:#f7fcfb;border:2px solid var(--borde);border-radius:16px;padding:14px 16px}
+.perfil h3{margin:0 0 10px;font-size:17px;color:var(--azul2);text-align:center}
+.perfil-fila{margin-bottom:11px}
+.perfil-fila .pf-head{display:flex;justify-content:space-between;font-weight:900;font-size:14px;margin-bottom:3px}
+.perfil-fila .pf-head .n{color:var(--suave);font-size:12.5px}
+.perfil-barra{height:12px;background:#e8eff3;border-radius:99px;overflow:hidden}
+.perfil-barra i{display:block;height:100%;border-radius:99px}
+.pb-genios{background:#3b82f6}.pb-magos{background:#8b5cf6}.pb-profetas{background:#f59e0b}
+.pb-apostoles{background:#06b6d4}.pb-empresarios{background:#10b981}
+.resumen-niveles{text-align:left;max-width:480px;margin:14px auto;background:#f7fcfb;border:2px solid var(--borde);border-radius:16px;padding:12px 16px;font-weight:800;font-size:14.5px;line-height:1.7}
+.inspira{text-align:left;max-width:480px;margin:14px auto;background:linear-gradient(180deg,#fff,#f2fbf7);border:2px solid var(--verde);border-radius:16px;padding:14px 16px}
+.inspira h3{margin:0 0 6px;font-size:17px;color:var(--azul2);text-align:center}
+.inspira-intro{margin:0 0 12px;font-weight:700;font-size:14.5px;line-height:1.5;color:#33566e;text-align:center}
+.inspira-fila{display:flex;gap:10px;align-items:center;margin-bottom:10px;background:#fff;border:2px solid var(--borde);border-radius:14px;padding:10px 12px}
+.inspira-fila.lider{border-color:var(--amarillo);background:#fffdf2}
+.inspira-fila .i-foto{width:46px;height:46px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;border:2px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.inspira-fila p{margin:0;font-size:14.5px;font-weight:700;line-height:1.45;color:#33566e}
+.inspira-fila p b{color:var(--azul2)}
+.lider-chip{display:inline-block;background:var(--amarillo);color:#7a5200;border-radius:999px;padding:2px 9px;font-size:11px;font-weight:900;margin-left:5px;vertical-align:middle}
+.inspira-animal{margin:12px 0 0;background:var(--verde-claro);border:2px dashed var(--verde);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14.5px;line-height:1.5;color:#075c3e}
+footer{text-align:center;color:var(--suave);font-weight:700;font-size:13px;padding:0 16px 26px}
+@media (max-width:560px){.hud{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="perla">🫧</div>
+  <h1>Problemas con Sabios</h1>
+  <p>Mira las imágenes, elige cómo resolverías cada problema… y descubre qué habilidades posees tú. 🧭</p>
+</header>
+
+<!-- ============ PANTALLA 1: ELEGIR EQUIPO (PASO A PASO) ============ -->
+<main class="wrap" id="screen-select">
+  <div class="intro">
+    <h2>Elige tu equipo</h2>
+    <p id="wizard-sub">Un paso a la vez: toca a tu sabio. 👇</p>
+  </div>
+
+  <div id="wizard-paso">
+    <div class="wizard-bar" id="wizard-bar"></div>
+    <p class="wizard-paso-txt" id="wizard-paso-txt"></p>
+    <h3 class="wizard-titulo" id="wizard-titulo"></h3>
+    <div class="wizard-grid" id="wizard-cartas"></div>
+    <div class="wizard-nav">
+      <button class="btn-grande btn-sec" id="wizard-atras" style="display:none">← Volver</button>
+    </div>
+  </div>
+
+  <div id="wizard-resumen" style="display:none">
+    <h3 class="wizard-titulo">🛡️ Tu equipo está listo</h3>
+    <div class="wizard-grid" id="resumen-cartas"></div>
+    <div class="animal" id="resumen-animal"></div>
+    <button class="btn-elegir" id="btn-comenzar">▶ ¡A resolver problemas!</button>
+    <div class="wizard-nav">
+      <button class="btn-grande btn-sec" id="resumen-atras">← Volver</button>
+      <button class="btn-grande btn-sec" id="resumen-reiniciar">↩ Elegir de nuevo</button>
+    </div>
+  </div>
+</main>
+
+<!-- ============ PANTALLA 2: JUEGO ============ -->
+<main class="wrap" id="screen-game">
+  <div class="hud">
+    <div class="dato"><b id="hud-score">0</b><span>⭐ Puntos</span></div>
+    <div class="dato"><b id="hud-q">1 / 10</b><span>🧩 Problema</span></div>
+    <div class="dato"><b id="hud-lider">—</b><span>🏆 Tu habilidad líder</span></div>
+    <div class="dato"><b id="hud-team">—</b><span>🛡️ Equipo</span></div>
+  </div>
+  <div class="progreso"><i id="barra-progreso"></i></div>
+  <p class="etapa" id="etapa-txt">Problema 1 de 10</p>
+
+  <section class="consejo">
+    <h3>🛡️ Tu equipo</h3>
+    <p class="leyenda">
+      <span class="l-vida">🌱 5 problemas de la vida</span>
+      <span class="l-reto">⭐ 5 grandes desafíos</span>
+      <span class="l-libre">💚 Sin respuestas malas: elige la que más se parezca a ti</span>
+    </p>
+    <div class="sabios" id="sabios"></div>
+    <button class="animal-btn" id="animal-btn"></button>
+  </section>
+
+  <section class="tarjeta-acertijo">
+    <div class="escena" id="escena" aria-hidden="true"></div>
+    <div class="tags">
+      <span class="tag cat" id="tag-cat">Hogar</span>
+      <span class="tag vida" id="tag-tipo">🌱 Problema de la vida</span>
+    </div>
+    <p class="pregunta" id="pregunta"></p>
+    <p class="situacion" id="situacion"></p>
+    <div class="pista-box" id="pista-box"></div>
+    <div class="opciones" id="opciones"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="btn-siguiente" id="btn-siguiente">Siguiente problema →</button>
+  </section>
+
+  <div style="text-align:center;margin-top:16px">
+    <button class="btn-grande btn-sec" id="btn-cambiar">Cambiar de equipo</button>
+  </div>
+</main>
+
+<!-- ============ PANTALLA 3: FINAL ============ -->
+<main class="wrap" id="screen-final">
+  <div class="final-card">
+    <div class="trofeo">🧭</div>
+    <h2 id="final-titulo">Tu brújula interior</h2>
+    <div class="final-score" id="final-score">0</div>
+    <div class="final-grid">
+      <div class="dato"><b id="final-ok">0/10</b><span>🧩 Problemas</span></div>
+      <div class="dato"><b id="final-lider">—</b><span>🏆 Habilidad líder</span></div>
+      <div class="dato"><b id="final-tipos">0</b><span>🎨 Estilos usados</span></div>
+    </div>
+    <p id="final-frase" style="font-weight:800;max-width:520px;margin:0 auto;line-height:1.55"></p>
+    <div class="perfil">
+      <h3>🔍 Tus habilidades, según tus elecciones</h3>
+      <div id="perfil-barras"></div>
+    </div>
+    <div class="resumen-niveles" id="resumen-niveles"></div>
+    <div class="inspira">
+      <h3>🌟 Lo que puedes hacer con tu forma de pensar</h3>
+      <p class="inspira-intro" id="inspira-intro"></p>
+      <div id="inspira-lista"></div>
+      <p class="inspira-animal" id="inspira-animal"></p>
+    </div>
+    <button class="btn-grande" id="btn-otra">🔁 Jugar otra vez</button>
+    <button class="btn-grande btn-sec" id="btn-cambiar2">Cambiar de equipo</button>
+  </div>
+</main>
+
+<footer>Problemas con Sabios · Piensa, elige y crece con tu equipo 🫧</footer>
+
+<script>
+/* ================= TIPOS DE SABIO ================= */
+var TIPOS = {
+  genios:{nombre:"Genio", icono:"🧠", habilidad:"Pensamiento lógico", titulo:"Mente que Resuelve", desc:"Ordenas el caos, buscas la causa y encuentras el paso correcto."},
+  magos:{nombre:"Mago", icono:"🪄", habilidad:"Creatividad e imaginación", titulo:"Espíritu Creador", desc:"Donde otros ven un problema cerrado, tú ves diez salidas."},
+  empresarios:{nombre:"Empresario", icono:"💼", habilidad:"Visión práctica y organización", titulo:"Visión que Construye", desc:"Conviertes las buenas ideas en planes que sí se cumplen."},
+  apostoles:{nombre:"Apóstol", icono:"🕊️", habilidad:"Servicio y amor al prójimo", titulo:"Manos que Sirven", desc:"Te acercas a las personas: escuchas, ayudas y resuelves en comunidad."},
+  profetas:{nombre:"Profeta", icono:"📯", habilidad:"Discernimiento y paz interior", titulo:"Corazón Sereno", desc:"Escuchas, buscas la guía de Dios y mantienes la calma en la tormenta."}
+};
+var ORDEN_TIPOS = ["genios","magos","empresarios","apostoles","profetas"];
+
+/* ================= PERSONAS ================= */
+var PERSONAS = {
+genios:[
+   {foto:"👨‍🔬", nombre:"Albert Einstein", rol:"Físico", don:"Pensamiento relativo", tools:["📐 Pizarra de ecuaciones","⏰ Reloj del tiempo"], poder:92},
+   {foto:"👩‍🔬", nombre:"Marie Curie", rol:"Científica", don:"Luz en lo invisible", tools:["🧪 Tubo de ensayo","☢️ Muestra de radio"], poder:90},
+   {foto:"🧑‍🎨", nombre:"Leonardo da Vinci", rol:"Inventor y artista", don:"Mente espejo", tools:["🪶 Pluma y bocetos","🪂 Máquina voladora"], poder:94},
+   {foto:"👨‍🏫", nombre:"Isaac Newton", rol:"Matemático", don:"Gravedad de la lógica", tools:["🍎 Manzana de la gravedad","🔭 Telescopio"], poder:91},
+   {foto:"👩‍💻", nombre:"Ada Lovelace", rol:"Programadora", don:"Algoritmo sabio", tools:["💻 Tarjetas perforadas","🎹 Piano de patrones"], poder:88}],
+magos:[
+   {foto:"🧙‍♂️", nombre:"Merlín", rol:"Mago consejero", don:"Visión del futuro", tools:["🔮 Bola de cristal","📜 Pergamino antiguo"], poder:95},
+   {foto:"🧙", nombre:"Gandalf", rol:"Mago gris", don:"Serenidad en la tormenta", tools:["🗡️ Espada Glamdring","💡 Vara de luz"], poder:93},
+   {foto:"👨‍🏫", nombre:"Albus Dumbledore", rol:"Director sabio", don:"Pensadero", tools:["🪶 Pluma de fénix","🍋 Caramelo de limón"], poder:94},
+   {foto:"🧙‍♀️", nombre:"Morgana", rol:"Hechicera", don:"Ilusión rota", tools:["🌙 Amuleto lunar","📕 Libro de hechizos"], poder:89},
+   {foto:"🧙‍♂️", nombre:"Radagast", rol:"Mago de la naturaleza", don:"Don de las criaturas", tools:["🐿️ Ardilla mensajera","🍄 Cesta del bosque"], poder:85}],
+profetas:[
+   {foto:"👳‍♂️", nombre:"Isaías", rol:"Profeta de visión", don:"Visión del Santo", tools:["📜 Rollo de Isaías","🔥 Carbón encendido"], poder:93},
+   {foto:"🧔", nombre:"Daniel", rol:"Intérprete de sueños", don:"Sabiduría en Babilonia", tools:["🦁 Foso superado","🌌 Sueños y visiones"], poder:92},
+   {foto:"👴", nombre:"Jeremías", rol:"Profeta fiel", don:"Corazón que persevera", tools:["🏺 Vasija del alfarero","📜 Rollo quemado y reescrito"], poder:87},
+   {foto:"🧔‍♂️", nombre:"Ezequiel", rol:"Profeta de visiones", don:"Valle que revive", tools:["🎡 Rueda de la visión","🦴 Valle de huesos"], poder:90},
+   {foto:"👳", nombre:"Enoc", rol:"El que caminó con Dios", don:"Caminar en luz", tools:["⭐ Libro de las estrellas","🚶 Pasos de fe"], poder:91}],
+apostoles:[
+   {foto:"🎣", nombre:"Pedro", rol:"Apóstol y pescador", don:"Fe que camina sobre el agua", tools:["🎣 Red de pescador","🗝️ Llaves del reino"], poder:90},
+   {foto:"✍️", nombre:"Pablo", rol:"Apóstol misionero", don:"Carta que convence", tools:["✉️ Cartas a las iglesias","⛺ Tienda de campaña"], poder:93},
+   {foto:"🦅", nombre:"Juan", rol:"Apóstol amado", don:"Mirada del águila", tools:["📖 Evangelio de Juan","🍷 Copa de la Última Cena"], poder:92},
+   {foto:"⚔️", nombre:"Santiago", rol:"Hijo del trueno", don:"Valor sin temor", tools:["🐚 Concha del peregrino","🛶 Barca de Galilea"], poder:88},
+   {foto:"📊", nombre:"Mateo", rol:"Apóstol y escriba", don:"Cuentas claras", tools:["🧾 Mesa del recaudador","📖 Evangelio de Mateo"], poder:86}],
+empresarios:[
+   {foto:"👨‍💼", nombre:"Warren Buffett", rol:"Inversor", don:"Valor a largo plazo", tools:["📈 Gráfica de inversiones","🥤 Regla del interés compuesto"], poder:94},
+   {foto:"🚀", nombre:"Elon Musk", rol:"Innovador", don:"Pensar en grande", tools:["🚀 Cohete reutilizable","🔋 Batería gigante"], poder:92},
+   {foto:"👨‍💻", nombre:"Bill Gates", rol:"Fundador tecnológico", don:"Datos que deciden", tools:["💻 Computadora personal","📚 Biblioteca personal"], poder:91},
+   {foto:"📦", nombre:"Jeff Bezos", rol:"Fundador comercial", don:"Obsesión por el cliente", tools:["📦 Caja de envíos","🚪 Escritorio hecho con una puerta"], poder:89},
+   {foto:"📱", nombre:"Steve Jobs", rol:"Visionario", don:"Conectar los puntos", tools:["🍏 Diseño simple","🎤 Escenario de presentación"], poder:93}]
+};
+
+/* ================= ANIMALES GUARDIANES ================= */
+var ANIMALES = [
+ {foto:"🦉", nombre:"Nébula, el Búho", desc:"Ve en la oscuridad lo que otros no ven."},
+ {foto:"🦊", nombre:"Brisa, la Zorra", desc:"Astuta y silenciosa: siempre encuentra la salida secreta."},
+ {foto:"🦁", nombre:"Sión, el León", desc:"Valiente y sereno: su rugido es verdad que despierta."},
+ {foto:"🐑", nombre:"Paz, el Cordero", desc:"Manso y fiel: la fuerza verdadera es el amor."},
+ {foto:"🐂", nombre:"Fortuna, el Toro", desc:"Fuerte y decidido: avanza sin miedo."}
+];
+
+/* ================= ESCENAS ILUSTRADAS (SVG) ================= */
+var ESCENAS = {
+gotera:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una gotera cayendo en una cubeta de noche"><rect width="320" height="190" fill="#17456b"/><circle cx="284" cy="28" r="15" fill="#ffe9a8"/><circle cx="277" cy="24" r="12" fill="#17456b"/><polygon points="28,80 160,32 292,80" fill="#c96a3f"/><rect x="52" y="80" width="216" height="94" fill="#f0e3cb"/><rect x="76" y="106" width="42" height="42" rx="4" fill="#7ec3e8"/><line x1="160" y1="82" x2="156" y2="106" stroke="#8a5a32" stroke-width="3"/><path d="M158 110c5 7 7 11 7 15a7 7 0 1 1-14 0c0-4 2-8 7-15z" fill="#5ec8f2"/><path d="M176 122c4 6 6 9 6 12a6 6 0 1 1-12 0c0-3 2-6 6-12z" fill="#5ec8f2"/><path d="M143 126c4 6 6 9 6 12a6 6 0 1 1-12 0c0-3 2-6 6-12z" fill="#5ec8f2"/><polygon points="136,158 188,158 180,180 144,180" fill="#ff6b5e"/><ellipse cx="162" cy="158" rx="26" ry="5" fill="#5ec8f2"/><rect x="0" y="174" width="320" height="16" fill="#123a56"/></svg>',
+quincena:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una billetera casi vacía y unas monedas"><rect width="320" height="190" fill="#fdf6da"/><circle cx="38" cy="34" r="18" fill="#ffc93c"/><rect x="128" y="38" width="54" height="36" rx="4" fill="#7ec850"/><circle cx="155" cy="56" r="9" fill="#fdf6da"/><rect x="105" y="66" width="112" height="72" rx="12" fill="#b07a45"/><rect x="105" y="66" width="112" height="20" rx="10" fill="#96622f"/><circle cx="196" cy="112" r="7" fill="#ffc93c"/><rect x="240" y="48" width="54" height="48" rx="5" fill="#ffffff"/><rect x="240" y="48" width="54" height="13" fill="#ff6b5e"/><circle cx="252" cy="74" r="3.5" fill="#b9cdd6"/><circle cx="267" cy="74" r="3.5" fill="#b9cdd6"/><circle cx="282" cy="74" r="3.5" fill="#b9cdd6"/><circle cx="252" cy="86" r="3.5" fill="#b9cdd6"/><circle cx="267" cy="86" r="3.5" fill="#ff6b5e"/><circle cx="86" cy="160" r="13" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><circle cx="122" cy="168" r="11" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><circle cx="212" cy="164" r="12" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><circle cx="240" cy="158" r="10" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><text x="86" y="166" font-size="15" font-weight="bold" fill="#a8740a" text-anchor="middle" font-family="sans-serif">$</text><text x="212" y="170" font-size="14" font-weight="bold" fill="#a8740a" text-anchor="middle" font-family="sans-serif">$</text></svg>',
+vecino:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dos casas de noche: en una suena música fuerte y en la otra no pueden dormir"><rect width="320" height="190" fill="#22386b"/><circle cx="30" cy="26" r="2.5" fill="#ffffff"/><circle cx="150" cy="16" r="2" fill="#ffffff"/><circle cx="290" cy="52" r="2.5" fill="#ffffff"/><circle cx="160" cy="34" r="14" fill="#ffe9a8"/><circle cx="152" cy="30" r="11" fill="#22386b"/><rect x="28" y="98" width="98" height="64" fill="#f0e3cb"/><polygon points="20,100 77,66 134,100" fill="#c96a3f"/><rect x="58" y="116" width="30" height="28" rx="3" fill="#ffd94d"/><text x="52" y="66" font-size="36" font-weight="bold" fill="#ffc93c" font-family="sans-serif">♪</text><text x="90" y="46" font-size="28" font-weight="bold" fill="#ff9d5c" font-family="sans-serif">♫</text><rect x="194" y="98" width="98" height="64" fill="#dfe9f2"/><polygon points="186,100 243,66 300,100" fill="#7a6a55"/><rect x="224" y="116" width="30" height="28" rx="3" fill="#33506e"/><text x="232" y="112" font-size="17" font-weight="bold" fill="#9fc6e8" font-family="sans-serif">Z z</text><rect x="0" y="162" width="320" height="28" fill="#16294d"/></svg>',
+animo:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una persona triste sentada bajo una nube gris, con un corazón cerca"><rect width="320" height="190" fill="#e9f4fb"/><circle cx="272" cy="36" r="20" fill="#ffd94d"/><ellipse cx="160" cy="52" rx="52" ry="20" fill="#b9cdd6"/><ellipse cx="126" cy="60" rx="34" ry="15" fill="#a7bfd0"/><ellipse cx="196" cy="60" rx="34" ry="15" fill="#a7bfd0"/><rect x="0" y="168" width="320" height="22" fill="#a8dba0"/><rect x="104" y="158" width="112" height="9" rx="3" fill="#b07a45"/><rect x="112" y="167" width="8" height="14" fill="#96622f"/><rect x="200" y="167" width="8" height="14" fill="#96622f"/><circle cx="160" cy="112" r="15" fill="#f2c297"/><path d="M144 158v-24q16-10 32 0v24z" fill="#5a7f9e"/><path d="M144 158h-16l-4 12h20z" fill="#33566e"/><path d="M176 158h16l4 12h-20z" fill="#33566e"/><path d="M84 172c-13-9-19-15-19-22a9.5 9.5 0 0 1 19-3 9.5 9.5 0 0 1 19 3c0 7-6 13-19 22z" fill="#ff6b5e"/><path d="M238 168q4-16 18-20" stroke="#57b25e" stroke-width="4" fill="none"/><circle cx="258" cy="146" r="6" fill="#57b25e"/></svg>',
+semana:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un reloj, una pila de papeles y un café: una semana muy llena"><rect width="320" height="190" fill="#fff7e0"/><circle cx="106" cy="92" r="54" fill="#ffffff" stroke="#0b5fa5" stroke-width="6"/><line x1="106" y1="92" x2="106" y2="56" stroke="#102a3d" stroke-width="5" stroke-linecap="round"/><line x1="106" y1="92" x2="134" y2="106" stroke="#102a3d" stroke-width="5" stroke-linecap="round"/><circle cx="106" cy="92" r="6" fill="#ff6b5e"/><g transform="rotate(-7 238 118)"><rect x="206" y="72" width="66" height="88" rx="4" fill="#ffffff" stroke="#d3e6ef" stroke-width="2"/><rect x="216" y="88" width="46" height="6" rx="3" fill="#b9cdd6"/><rect x="216" y="104" width="46" height="6" rx="3" fill="#b9cdd6"/><rect x="216" y="120" width="32" height="6" rx="3" fill="#b9cdd6"/></g><g transform="rotate(5 226 108)"><rect x="194" y="62" width="66" height="88" rx="4" fill="#fdfdf5" stroke="#d3e6ef" stroke-width="2"/><rect x="204" y="78" width="46" height="6" rx="3" fill="#ffc93c"/></g><polygon points="52,16 34,50 47,50 38,78 66,38 51,38" fill="#ffc93c"/><rect x="36" y="146" width="32" height="24" rx="4" fill="#ff6b5e"/><path d="M68 152q14 4 0 13" stroke="#ff6b5e" stroke-width="5" fill="none"/><path d="M46 138q4-6 0-12M58 138q4-6 0-12" stroke="#b9cdd6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>',
+auto:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un auto que no enciende, con humo y una llave de tuercas"><rect width="320" height="190" fill="#dff2fb"/><circle cx="42" cy="32" r="17" fill="#ffc93c"/><rect x="0" y="148" width="320" height="42" fill="#9aa7ad"/><rect x="0" y="148" width="320" height="7" fill="#8fce6e"/><rect x="108" y="90" width="86" height="28" rx="10" fill="#e5533f"/><rect x="120" y="96" width="28" height="15" rx="3" fill="#bfe6f7"/><rect x="156" y="96" width="28" height="15" rx="3" fill="#bfe6f7"/><rect x="54" y="114" width="212" height="32" rx="13" fill="#ff6b5e"/><circle cx="98" cy="146" r="15" fill="#263238"/><circle cx="98" cy="146" r="6" fill="#cfd8dc"/><circle cx="224" cy="146" r="15" fill="#263238"/><circle cx="224" cy="146" r="6" fill="#cfd8dc"/><circle cx="272" cy="98" r="8" fill="#cfd8dc" opacity="0.85"/><circle cx="287" cy="85" r="11" fill="#cfd8dc" opacity="0.75"/><circle cx="303" cy="69" r="14" fill="#cfd8dc" opacity="0.6"/><path d="M34 40a11 11 0 1 0 9 16l15 15 8-8-15-15a11 11 0 0 0-8-9l5 7-4 6-7-3z" fill="#78909c"/><text x="282" y="140" font-size="30" font-weight="bold" fill="#e5533f" font-family="sans-serif">!</text></svg>',
+merito:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un trofeo sobre un escritorio entre dos compañeros de trabajo"><rect width="320" height="190" fill="#eef4fb"/><rect x="36" y="138" width="248" height="13" rx="4" fill="#b07a45"/><rect x="52" y="151" width="10" height="26" fill="#96622f"/><rect x="258" y="151" width="10" height="26" fill="#96622f"/><path d="M138 52h44v14a22 18 0 0 1-44 0z" fill="#ffc93c"/><path d="M138 58q-16 0-12 14q2 10 14 8M182 58q16 0 12 14q-2 10-14 8" stroke="#e0a81c" stroke-width="5" fill="none"/><rect x="156" y="86" width="8" height="13" fill="#e0a81c"/><rect x="144" y="99" width="32" height="9" rx="2" fill="#c78f14"/><polygon points="160,18 163,27 172,27 165,33 167,42 160,36 153,42 155,33 148,27 157,27" fill="#ffc93c"/><polygon points="112,30 114,36 120,36 115,40 117,46 112,42 107,46 109,40 104,36 110,36" fill="#ffd94d"/><circle cx="82" cy="100" r="13" fill="#f2c297"/><path d="M66 140v-14q16-12 32 0v14z" fill="#0b5fa5"/><g transform="rotate(10 108 118)"><rect x="98" y="102" width="21" height="28" rx="2" fill="#ffffff" stroke="#d3e6ef" stroke-width="2"/><rect x="102" y="109" width="13" height="4" fill="#b9cdd6"/><rect x="102" y="117" width="13" height="4" fill="#b9cdd6"/></g><circle cx="240" cy="100" r="13" fill="#c68e5e"/><path d="M224 140v-14q16-12 32 0v14z" fill="#14b57f"/><rect x="0" y="177" width="320" height="13" fill="#d7e6ef"/></svg>',
+desorden:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una sala en desorden con juguetes tirados y una escoba"><rect width="320" height="190" fill="#fdeeda"/><rect x="0" y="140" width="320" height="50" fill="#d9a066"/><rect x="30" y="102" width="96" height="40" rx="11" fill="#4a90c2"/><rect x="30" y="86" width="96" height="24" rx="10" fill="#5da3d4"/><rect x="42" y="94" width="32" height="18" rx="6" fill="#bfe6f7"/><rect x="82" y="94" width="32" height="18" rx="6" fill="#ffc93c"/><g transform="rotate(18 158 104)"><rect x="155" y="58" width="6" height="66" rx="3" fill="#b07a45"/><polygon points="146,122 170,122 176,148 140,148" fill="#e8c07a"/></g><circle cx="232" cy="152" r="17" fill="#ff6b5e"/><path d="M216 146q16 10 32 2" stroke="#ffffff" stroke-width="4" fill="none"/><g transform="rotate(14 272 128)"><rect x="262" y="118" width="20" height="20" fill="#ffc93c"/></g><g transform="rotate(-11 200 164)"><rect x="191" y="155" width="18" height="18" fill="#14b57f"/></g><rect x="52" y="150" width="30" height="9" rx="3" fill="#8b5cf6"/><rect x="56" y="141" width="30" height="9" rx="3" fill="#e5533f"/><circle cx="292" cy="160" r="9" fill="#5da3d4"/></svg>',
+dormir:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una cama de noche con la luna y una batería casi vacía"><rect width="320" height="190" fill="#1d3350"/><circle cx="36" cy="30" r="2.5" fill="#ffffff"/><circle cx="120" cy="18" r="2" fill="#ffffff"/><circle cx="216" cy="26" r="2.5" fill="#ffffff"/><circle cx="52" cy="62" r="2" fill="#ffffff"/><circle cx="66" cy="34" r="15" fill="#ffe9a8"/><circle cx="59" cy="30" r="12" fill="#1d3350"/><rect x="258" y="22" width="42" height="19" rx="4" fill="none" stroke="#ffffff" stroke-width="3"/><rect x="262" y="26" width="9" height="11" fill="#ff6b5e"/><rect x="301" y="28" width="4" height="7" fill="#ffffff"/><rect x="34" y="80" width="15" height="70" rx="6" fill="#8a5a32"/><rect x="34" y="130" width="224" height="17" rx="8" fill="#b07a45"/><rect x="49" y="114" width="209" height="18" fill="#ffffff"/><rect x="57" y="100" width="46" height="17" rx="7" fill="#ffffff"/><rect x="112" y="106" width="146" height="26" rx="11" fill="#14b57f"/><circle cx="86" cy="106" r="11" fill="#f2c297"/><text x="128" y="66" font-size="30" font-weight="bold" fill="#9fc6e8" font-family="sans-serif">Z</text><text x="152" y="50" font-size="21" font-weight="bold" fill="#9fc6e8" font-family="sans-serif">z</text><text x="170" y="38" font-size="15" font-weight="bold" fill="#9fc6e8" font-family="sans-serif">z</text></svg>',
+dinero:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una bolsa de dinero y monedas"><rect width="320" height="190" fill="#eafaf1"/><path d="M150 58q-36 46-32 76q3 22 32 22t32-22q4-30-32-76z" fill="#14b57f"/><rect x="135" y="50" width="30" height="12" rx="4" fill="#0a8a5f"/><text x="150" y="126" font-size="36" font-weight="bold" fill="#ffffff" text-anchor="middle" font-family="sans-serif">$</text><circle cx="84" cy="164" r="12" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><circle cx="238" cy="164" r="12" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><circle cx="212" cy="170" r="9" fill="#ffc93c" stroke="#e0a81c" stroke-width="3"/><path d="M252 74c-11-8-17-13-17-20a8.5 8.5 0 0 1 17-2.5A8.5 8.5 0 0 1 269 54c0 7-6 12-17 20z" fill="#ff6b5e"/><polygon points="66,36 69,44 77,44 71,49 73,57 66,52 59,57 61,49 55,44 63,44" fill="#ffc93c"/></svg>',
+einstein:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un rayo de luz viajando entre las estrellas junto a un reloj"><rect width="320" height="190" fill="#14263f"/><circle cx="36" cy="30" r="2.5" fill="#ffffff"/><circle cx="120" cy="52" r="2" fill="#ffffff"/><circle cx="286" cy="130" r="2.5" fill="#ffffff"/><circle cx="196" cy="22" r="2" fill="#ffffff"/><circle cx="52" cy="120" r="2" fill="#ffffff"/><polygon points="6,138 158,88 158,104 6,168" fill="#ffd94d" opacity="0.9"/><polygon points="6,138 60,120 60,132 6,152" fill="#fff3b0"/><circle cx="76" cy="52" r="7" fill="#7ec3e8"/><ellipse cx="76" cy="52" rx="30" ry="10" fill="none" stroke="#7ec3e8" stroke-width="2.5" transform="rotate(-24 76 52)"/><ellipse cx="76" cy="52" rx="30" ry="10" fill="none" stroke="#5ec8f2" stroke-width="2.5" transform="rotate(38 76 52)"/><circle cx="240" cy="66" r="31" fill="#ffffff"/><circle cx="240" cy="66" r="31" fill="none" stroke="#ffc93c" stroke-width="5"/><line x1="240" y1="66" x2="240" y2="44" stroke="#102a3d" stroke-width="4" stroke-linecap="round"/><line x1="240" y1="66" x2="256" y2="74" stroke="#102a3d" stroke-width="4" stroke-linecap="round"/><circle cx="240" cy="66" r="4" fill="#ff6b5e"/><path d="M196 150q44-16 88 0" stroke="#7ec3e8" stroke-width="3" fill="none" stroke-dasharray="6 6"/></svg>',
+fleming:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una caja de Petri con moho verde y una lupa"><rect width="320" height="190" fill="#eafaf1"/><rect x="0" y="152" width="320" height="38" fill="#cfe3d4"/><circle cx="146" cy="98" r="60" fill="#ffffff" stroke="#9db8c4" stroke-width="5"/><circle cx="146" cy="98" r="49" fill="#fdf6da"/><circle cx="126" cy="84" r="14" fill="#57b25e"/><circle cx="168" cy="108" r="11" fill="#57b25e"/><circle cx="138" cy="122" r="8" fill="#57b25e"/><circle cx="122" cy="90" r="4" fill="#8fd07a"/><circle cx="164" cy="102" r="3.5" fill="#8fd07a"/><circle cx="104" cy="112" r="3" fill="#e57373"/><circle cx="182" cy="84" r="3" fill="#e57373"/><circle cx="156" cy="66" r="3" fill="#e57373"/><circle cx="96" cy="76" r="3" fill="#e57373"/><circle cx="238" cy="56" r="21" fill="#ffffff" fill-opacity="0.35" stroke="#546e7a" stroke-width="5"/><line x1="253" y1="71" x2="276" y2="96" stroke="#546e7a" stroke-width="8" stroke-linecap="round"/><polygon points="52,30 55,38 63,38 57,43 59,51 52,46 45,51 47,43 41,38 49,38" fill="#ffc93c"/></svg>',
+jobs:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una computadora sencilla y hermosa junto a una manzana"><rect width="320" height="190" fill="#f4f1ea"/><rect x="0" y="152" width="320" height="38" fill="#d9c7a7"/><path d="M54 86c-11-8-27-1-27 13 0 14 10 27 17 27 3 0 4-1.5 6-1.5s3 1.5 6 1.5c7 0 17-13 17-27 0-14-8-21-19-13z" fill="#ff6b5e"/><path d="M54 82q1-10 11-12-1 10-11 12z" fill="#57b25e"/><rect x="102" y="46" width="132" height="90" rx="9" fill="#263238"/><rect x="112" y="56" width="112" height="66" fill="#7ec3e8"/><circle cx="124" cy="68" r="4" fill="#ff6b5e"/><circle cx="138" cy="68" r="4" fill="#ffc93c"/><circle cx="152" cy="68" r="4" fill="#57b25e"/><rect x="122" y="82" width="60" height="9" rx="4" fill="#ffffff" opacity="0.85"/><rect x="122" y="99" width="84" height="9" rx="4" fill="#ffffff" opacity="0.6"/><polygon points="188,92 202,118 194,119 198,130 191,132 187,121 180,126" fill="#ffffff"/><rect x="160" y="136" width="16" height="14" fill="#546e7a"/><rect x="136" y="150" width="64" height="7" rx="3" fill="#546e7a"/><polygon points="272,44 275,53 284,53 277,59 279,68 272,62 265,68 267,59 260,53 269,53" fill="#ffc93c"/><polygon points="282,96 284,102 290,102 285,106 287,112 282,108 277,112 279,106 274,102 280,102" fill="#ffd94d"/></svg>',
+colores:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una paleta de pintor y tres parejas de colores: blanco con rojo, amarillo con negro, verde con azul"><rect width="320" height="190" fill="#fbfbf7"/><path d="M38 96a52 44 0 1 1 20 34q-12 4-10-8t-12-12q-12-4 2-14z" fill="#e8c07a"/><circle cx="66" cy="72" r="9" fill="#ffffff" stroke="#c9a45c" stroke-width="2"/><circle cx="94" cy="66" r="9" fill="#e53935"/><circle cx="106" cy="90" r="9" fill="#ffd94d"/><circle cx="92" cy="114" r="9" fill="#43a047"/><circle cx="64" cy="112" r="9" fill="#1e88e5"/><circle cx="82" cy="96" r="7" fill="#fbfbf7"/><g transform="rotate(38 128 148)"><rect x="124" y="118" width="8" height="42" rx="4" fill="#b07a45"/><polygon points="120,160 136,160 128,178" fill="#e53935"/></g><circle cx="196" cy="46" r="17" fill="#ffffff" stroke="#c9c9c9" stroke-width="2"/><circle cx="222" cy="46" r="17" fill="#e53935"/><text x="209" y="54" font-size="19" font-weight="bold" fill="#5a7285" text-anchor="middle" font-family="sans-serif">+</text><circle cx="196" cy="100" r="17" fill="#ffd94d"/><circle cx="222" cy="100" r="17" fill="#263238"/><text x="209" y="108" font-size="19" font-weight="bold" fill="#5a7285" text-anchor="middle" font-family="sans-serif">+</text><circle cx="196" cy="154" r="17" fill="#43a047"/><circle cx="222" cy="154" r="17" fill="#1e88e5"/><text x="209" y="162" font-size="19" font-weight="bold" fill="#5a7285" text-anchor="middle" font-family="sans-serif">+</text><text x="262" y="53" font-size="15" font-weight="bold" fill="#5a7285" font-family="sans-serif">energía</text><text x="262" y="107" font-size="15" font-weight="bold" fill="#5a7285" font-family="sans-serif">¡se lee!</text><text x="262" y="161" font-size="15" font-weight="bold" fill="#5a7285" font-family="sans-serif">calma</text></svg>',
+wright:'<svg viewBox="0 0 320 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Un avión antiguo de los hermanos Wright volando entre nubes"><rect width="320" height="190" fill="#bfe6f7"/><circle cx="40" cy="32" r="17" fill="#ffc93c"/><ellipse cx="256" cy="42" rx="34" ry="13" fill="#ffffff"/><ellipse cx="282" cy="50" rx="24" ry="10" fill="#ffffff"/><ellipse cx="66" cy="158" rx="38" ry="12" fill="#ffffff"/><ellipse cx="98" cy="166" rx="26" ry="9" fill="#ffffff"/><rect x="126" y="64" width="76" height="10" rx="5" fill="#e5533f"/><rect x="126" y="112" width="76" height="10" rx="5" fill="#e5533f"/><line x1="140" y1="74" x2="140" y2="112" stroke="#8a5a32" stroke-width="4"/><line x1="188" y1="74" x2="188" y2="112" stroke="#8a5a32" stroke-width="4"/><rect x="104" y="90" width="106" height="14" rx="7" fill="#b07a45"/><polygon points="104,90 84,76 84,104" fill="#e5533f"/><ellipse cx="216" cy="97" rx="5" ry="19" fill="#546e7a"/><circle cx="164" cy="82" r="8" fill="#f2c297"/><rect x="156" y="88" width="17" height="10" rx="4" fill="#0b5fa5"/><circle cx="138" cy="126" r="7" fill="#263238"/><circle cx="182" cy="126" r="7" fill="#263238"/><path d="M36 116q6-7 12 0q6-7 12 0" stroke="#546e7a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M262 128q6-7 12 0q6-7 12 0" stroke="#546e7a" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>'
+};
+
+/* ================= PROBLEMAS DE LA VIDA COTIDIANA =================
+   negativo:true = problema cotidiano negativo. El juego elige exactamente 5 de esos. */
+var PROBLEMAS = [
+{cat:"Hogar", esc:"gotera", titulo:"La gotera de medianoche", negativo:true,
+ texto:"Es de noche y cae una gotera en la cocina. 💧 El plomero llega hasta mañana. ¿Qué haces?",
+ reflexion:"Contén hoy… repara bien mañana. 🛠️",
+ sol:{
+  genios:"Cubeta bajo la gotera, cierro la llave de paso y busco la causa.",
+  magos:"Desvío el agua con una bolsa y una cuerda hasta la tarja. ¡Una cascada en la cocina!",
+  empresarios:"Comparo precios y agendo la reparación completa, no solo un parche.",
+  apostoles:"Pido ayuda al vecino que sabe de plomería… y le devuelvo el favor.",
+  profetas:"Doy gracias por descubrirla a tiempo y mañana, con calma, busco al plomero."}},
+{cat:"Dinero", esc:"quincena", titulo:"La quincena que no alcanza", negativo:true,
+ texto:"Faltan diez días para la quincena y el dinero está muy justo. 💸 ¿Cómo comes bien sin endeudarte?",
+ reflexion:"Distingue lo necesario de lo que solo era costumbre. 🌱",
+ sol:{
+  genios:"Cuentas en papel: elimino lo no esencial y fijo un gasto por día.",
+  magos:"Invento recetas ricas con lo que ya hay en la despensa. ¡Modo chef! 👨‍🍳",
+  empresarios:"Compro lo básico al mayoreo y vendo algo que ya no uso.",
+  apostoles:"Intercambio despensa con familia y vecinos: compartido, todo alcanza.",
+  profetas:"Agradezco lo que sí hay, dejo de compararme… y comparto, aunque sea poco."}},
+{cat:"Convivencia", esc:"vecino", titulo:"El vecino de la música fuerte", negativo:true,
+ texto:"Tu vecino pone música fuerte cada noche y no puedes dormir. 🔊 ¿Qué haces?",
+ reflexion:"Acércate como vecino, no como enemigo. 🤝",
+ sol:{
+  genios:"Anoto horarios y reviso el reglamento. Con datos, hablar es más fácil.",
+  magos:"Le llevo un postre 🍰 y propongo un trato amable de horarios.",
+  empresarios:"Propongo un acuerdo claro; si no se cumple, acudo a la administración.",
+  apostoles:"Lo visito y lo escucho primero… quizá está pasando un mal momento.",
+  profetas:"Oro por él y luego le hablo con calma. Busco la paz, no ganar. 🕊️"}},
+{cat:"Familia", esc:"animo", titulo:"Un ser querido desanimado", negativo:true,
+ texto:"Alguien que quieres está triste desde hace días: se encierra y casi no habla. 💙 ¿Qué haces?",
+ reflexion:"A veces la mejor ayuda es quedarse cerca y no irse. 🫂",
+ sol:{
+  genios:"Observo cómo duerme y come; si hace falta, busco ayuda profesional.",
+  magos:"Lo invito a caminar, cocinar o crear algo. Mover el cuerpo mueve el ánimo. 🎨",
+  empresarios:"Organizo turnos en la familia para acompañarlo y junto para un especialista.",
+  apostoles:"Estoy presente: lo visito, le llevo comida y lo escucho sin juzgar.",
+  profetas:"Oro por él cada día y le recuerdo que es amado. Esto también pasará. 🙏"}},
+{cat:"Bienestar", esc:"semana", titulo:"La semana que se junta todo", negativo:true,
+ texto:"Todo se juntó esta semana: trabajo, familia y pendientes. Estás agotado. 🌀 ¿Qué haces?",
+ reflexion:"Nadie fue hecho para cargarlo todo solo. 🎒",
+ sol:{
+  genios:"Lista en papel: urgente ✅, importante ⭐ y lo que puede esperar.",
+  magos:"Rutina ligera: música, pausas cortas y cada tarea como un mini reto. 🎵",
+  empresarios:"Agendo bloques de tiempo, muevo plazos y protejo mi descanso.",
+  apostoles:"Pido ayuda y delego sin culpa. También aprendo a decir «hoy no puedo».",
+  profetas:"Quietud y oración cada mañana: primero el corazón, luego el día. 🌅"}},
+{cat:"Transporte", esc:"auto", titulo:"El auto no enciende", negativo:true,
+ texto:"Vas a un compromiso importante y el auto no enciende. 🚗💨 ¿Qué haces?",
+ reflexion:"Respira primero… las opciones aparecen después. 🌬️",
+ sol:{
+  genios:"Reviso lo básico en orden: batería 🔋, terminales y gasolina.",
+  magos:"Pido un aventón o tomo una bici. ¡Será una buena anécdota! 🚲",
+  empresarios:"Taxi por aplicación para llegar a tiempo, y hoy mismo busco taller.",
+  apostoles:"Llamo a un amigo cercano. Hoy pido yo; mañana ayudo yo. 📞",
+  profetas:"Aviso con tiempo, no pierdo la paz y uso la espera para reflexionar."}},
+{cat:"Trabajo", esc:"merito", titulo:"Se quedaron con tu mérito", negativo:true,
+ texto:"Un compañero presentó tu trabajo como suyo y el jefe lo felicitó a él. 😤 ¿Qué haces?",
+ reflexion:"Defiende la verdad sin perder la paz. ⚖️",
+ sol:{
+  genios:"Junto la evidencia con fechas: correos y archivos. Los hechos hablan solos. 📂",
+  magos:"En la próxima reunión brillo con mi estilo inconfundible. ✨",
+  empresarios:"Muestro resultados al jefe y propongo registrar las entregas de cada quien.",
+  apostoles:"Hablo primero con él a solas, sin chismes, como enseña el Evangelio.",
+  profetas:"Sin rencor: hablo con la verdad y busco restaurar la relación. 💚"}},
+{cat:"Familia", esc:"desorden", titulo:"La casa en desorden", negativo:true,
+ texto:"Llegas cansado y la casa es un desorden; los niños no ayudan. 🏠🌀 ¿Qué haces?",
+ reflexion:"El orden nace del ejemplo, no de los gritos. 🌱",
+ sol:{
+  genios:"Tablero visual en la pared: tareas y horarios de cada quien. 📋",
+  magos:"¡Juego de misiones! Puntos por tarea y premio familiar el fin de semana. 🎮",
+  empresarios:"Roles claros como en un equipo, y el domingo revisamos cómo nos fue.",
+  apostoles:"Empiezo yo, sin quejarme. El ejemplo mueve más que mil regaños.",
+  profetas:"Ordenamos juntos, con paciencia y gratitud por nuestro hogar. 🎶"}},
+{cat:"Dinero", esc:"dinero", titulo:"Un dinero extra inesperado", negativo:false,
+ texto:"Te llega un dinero que no esperabas. 🎁 ¿Qué haces con él?",
+ reflexion:"Lo que haces con lo inesperado muestra tus prioridades. 🧭",
+ sol:{
+  genios:"Lo divido con una regla clara: deudas, ahorro y un gusto. Números antes que impulsos.",
+  magos:"Lo invierto en aprender algo nuevo o en una experiencia en familia. 🎒",
+  empresarios:"Pago la deuda más cara o lo sumo al ahorro: que el dinero también «trabaje». 📈",
+  apostoles:"Pienso primero en quién lo necesita más que yo, y ayudo a alguien concreto.",
+  profetas:"Agradezco a Dios, aparto para ofrendar y ayudo. Lo compartido se multiplica. 🙏"}},
+{cat:"Salud", esc:"dormir", titulo:"Dormir mal y sin energía", negativo:true,
+ texto:"Duermes mal, comes a deshoras y no tienes energía. 😴 ¿Por dónde empiezas?",
+ reflexion:"El cuerpo avisa bajito antes de gritar. 👂",
+ sol:{
+  genios:"Registro una semana de sueño y comidas, y ajusto una cosa a la vez. 📊",
+  magos:"Reto de 21 días con un amigo: recetas nuevas y rutas distintas. 🏃",
+  empresarios:"Chequeo médico y hora fija de dormir, como una cita de negocios. 🩺",
+  apostoles:"Busco un compañero de camino: nos animamos y celebramos cada avance. 🎉",
+  profetas:"Cuido el cuerpo como un templo: orden, descanso y quietud. 🛕"}}
+];
+
+/* ================= GRANDES DESAFÍOS DE SABIOS REALES ================= */
+var PROBLEMAS_RETOS = [
+{cat:"Ciencia", esc:"einstein", tipo:"reto", fuente:"Albert Einstein", titulo:"El misterio del tiempo y la luz",
+ texto:"Einstein se preguntó: ¿qué se vería viajando junto a un rayo de luz? ⚡ Nadie lo había resuelto. ¿Cómo atacas un problema que nadie ha resuelto?",
+ reflexion:"Los problemas imposibles se vencen con una pregunta mejor. ❓",
+ sol:{
+  genios:"Experimento mental: imagino el viaje junto a la luz y sigo la lógica paso a paso. 💡",
+  magos:"Imagino lo imposible sin miedo. Las grandes respuestas nacen de imaginar. 🌈",
+  empresarios:"Reúno a las mejores mentes y convierto la pregunta en un proyecto con pasos.",
+  apostoles:"Comparto y enseño la pregunta: el conocimiento crece cuando se reparte. 📚",
+  profetas:"Pido luz y paciencia: hay verdades que se revelan contemplando en silencio. 🕯️"}},
+{cat:"Medicina", esc:"fleming", tipo:"reto", fuente:"Alexander Fleming", titulo:"El moho que salvaba vidas",
+ texto:"Fleming halló sus cultivos arruinados por un moho… 🍄 pero notó que el moho mataba a las bacterias. ¡Así nació la penicilina! ¿Qué haces ante un «error» así?",
+ reflexion:"No todo lo que sale mal es un fracaso. 🔍",
+ sol:{
+  genios:"No tiro nada: repito el experimento y mido. Si se repite, hay una ley escondida. 🧪",
+  magos:"Sigo mi intuición: la naturaleza guarda medicinas en lugares humildes. 🌿",
+  empresarios:"Pienso en producirlo para millones, con pruebas seguras. 🏭",
+  apostoles:"Que la medicina llegue también a los pobres, no solo a quien pueda pagarla. 💚",
+  profetas:"Agradezco: Dios esconde tesoros en lo que el mundo desecha. 🙏"}},
+{cat:"Tecnología", esc:"jobs", tipo:"reto", fuente:"Steve Jobs", titulo:"La máquina que nadie quería usar",
+ texto:"Las computadoras eran frías y difíciles. 😖 Steve Jobs soñó una sencilla y hermosa para todos. ¿Cómo transformas una herramienta que la gente evita usar?",
+ reflexion:"La mejor tecnología es la que no se nota. ✨",
+ sol:{
+  genios:"Estudio dónde se atora la gente y simplifico hasta que todo tenga sentido. 🔧",
+  magos:"La vuelvo una experiencia con encanto: si emociona, la gente aprende sola. 🎁",
+  empresarios:"Escucho al usuario, quito lo que sobra y lanzo primero la versión simple. 👂",
+  apostoles:"Si mi abuela puede usarla sin ayuda, está bien hecha. Nadie queda fuera. 👵",
+  profetas:"Busco la esencia: con el propósito claro, la forma sencilla aparece sola. 🎯"}},
+{cat:"Arte y color", esc:"colores", tipo:"reto", fuente:"Leonardo da Vinci", titulo:"Los colores que se llevan bien",
+ texto:"Diseñas el anuncio de un evento y todo depende de combinar colores: blanco con rojo, amarillo con negro, verde con azul. 🎨 ¿Cómo eliges?",
+ reflexion:"Ningún color es bonito solo: depende de su compañía. 🌈",
+ sol:{
+  genios:"Amarillo sobre negro se lee desde lejos: va en el título. Y blanco para descansar la vista. 👀",
+  magos:"Blanco con rojo grita «¡algo alegre pasa aquí!»; verde con azul da paz en los detalles. 🎉",
+  empresarios:"Una sola pareja de colores en todo: cartel, volantes y redes. Que se reconozca al instante. 🏷️",
+  apostoles:"Buen contraste para que los abuelos lean sin esfuerzo, y colores alegres para los niños. 👓",
+  profetas:"Blanco: pureza. Verde: esperanza. Azul: verdad. Que el color también enseñe. 🕊️"}},
+{cat:"Invención", esc:"wright", tipo:"reto", fuente:"Hermanos Wright", titulo:"El sueño de volar",
+ texto:"Volar fue el sueño imposible por siglos. ✈️ Dos hermanos que reparaban bicicletas lo lograron tras cientos de caídas. ¿Cómo enfrentas un sueño «imposible»?",
+ reflexion:"«Imposible» suele significar «nadie lo ha intentado lo suficiente». 💪",
+ sol:{
+  genios:"Lo divido en problemas pequeños: alas, control y motor. Pruebo y corrijo con datos. 📐",
+  magos:"Mantengo viva la imagen del vuelo: la imaginación es el primer motor. 🌤️",
+  empresarios:"Con lo que tengo: materiales baratos y prototipos reales, sin esperar el gran presupuesto. 🔨",
+  apostoles:"Formo un equipo: tras cada caída, nos levantamos entre todos. 🤝",
+  profetas:"Persevero con fe serena: cada caída es una lección, no un veredicto. 🙏"}}
+];
+
+/* Lo que el jugador puede lograr con su habilidad líder en cada área */
+var PUEDES = {
+  genios:"hacer grandes descubrimientos para la humanidad. 🔬",
+  magos:"buscar medicinas que sanen y despertar la imaginación de otros. 🌿",
+  empresarios:"unir tu pensar con la tecnología —como Steve Jobs— y crear cosas útiles para miles. 📱",
+  apostoles:"enseñar con facilidad y edificar a tu familia, tu barrio y tu iglesia. 🕊️",
+  profetas:"tratar a cada persona con amor y llevar paz a quienes te rodean. 💚"
+};
+
+/* Cierres que dice el sabio elegido */
+var CIERRES = {
+  genios:["Pensar antes de actuar ahorra el doble de trabajo. 🧠","Un problema bien analizado ya está medio resuelto. ✅"],
+  magos:["¡La vida se resuelve mejor con imaginación que con miedo! 🌈","Convertiste un problema gris en algo con chispa. ✨"],
+  empresarios:["Un buen plan hoy vale más que diez improvisaciones mañana. 📋","Pensar en recursos y resultados es pensar a largo plazo. 🎯"],
+  apostoles:["Los problemas se hacen pequeños cuando se comparten. 🤝","Nadie debería cargar solo lo que entre todos pesa poquito. 💚"],
+  profetas:["La calma también es una estrategia, y de las mejores. 🌊","Quien escucha a Dios y a su corazón, decide con luz. 🕯️"]
+};
+
+/* ================= ESTADO ================= */
+var state = { equipo:null, conteos:{}, elegidas:{}, score:0, idx:0, lista:[], respondida:false, animalUsado:false };
+
+function $(id){return document.getElementById(id)}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function liderActual(){
+  var mejor=null, max=-1;
+  ORDEN_TIPOS.forEach(function(t){ if(state.conteos[t]>max){ max=state.conteos[t]; mejor=t; } });
+  return max>0 ? mejor : null;
+}
+function iconosTools(m){ return m.tools.map(function(t){ return t.split(" ")[0]; }).join(" "); }
+
+/* ================= ASISTENTE: ELEGIR EQUIPO PASO A PASO ================= */
+var WIZARD_TITULOS = {
+  genios:"Elige tu genio",
+  magos:"Elige tu mago",
+  empresarios:"Elige tu empresario",
+  apostoles:"Elige tu apóstol",
+  profetas:"Elige tu profeta"
+};
+var wizard = { paso:0, sel:{} };
+
+function cartaSabio(m, fijo){
+  return '<button class="sabio-opcion'+(fijo?" sabio-fijo":"")+'"'+(fijo?"":' data-idx="'+m.idx+'"')+'>'
+    +'<div class="retrato r-'+m.tipo+'">'+m.foto+'</div><h4>'+m.nombre+'</h4>'
+    +'<span class="don">✨ Don: <b>'+m.don+'</b></span></button>';
+}
+
+function renderPaso(){
+  var tipo=ORDEN_TIPOS[wizard.paso];
+  var T=TIPOS[tipo];
+  $("wizard-paso").style.display="block";
+  $("wizard-resumen").style.display="none";
+  var bar="";
+  for(var i=0;i<ORDEN_TIPOS.length;i++){ bar+='<i class="'+(i<=wizard.paso?"hecho":"")+'"></i>'; }
+  $("wizard-bar").innerHTML=bar;
+  $("wizard-paso-txt").textContent="Paso "+(wizard.paso+1)+" de "+ORDEN_TIPOS.length;
+  $("wizard-titulo").textContent=T.icono+" "+WIZARD_TITULOS[tipo];
+  var html="";
+  PERSONAS[tipo].forEach(function(p,i){
+    html+=cartaSabio({foto:p.foto, nombre:p.nombre, don:p.don, tipo:tipo, idx:i}, false);
+  });
+  $("wizard-cartas").innerHTML=html;
+  var cartas=$("wizard-cartas").querySelectorAll(".sabio-opcion");
+  for(var j=0;j<cartas.length;j++){
+    cartas[j].addEventListener("click",function(){
+      wizard.sel[tipo]=parseInt(this.getAttribute("data-idx"));
+      if(wizard.paso<ORDEN_TIPOS.length-1){ wizard.paso++; renderPaso(); }
+      else{ renderResumen(); }
+      window.scrollTo({top:0});
+    });
+  }
+  $("wizard-atras").style.display = wizard.paso>0 ? "" : "none";
+}
+$("wizard-atras").addEventListener("click", function(){
+  if(wizard.paso>0){ wizard.paso--; renderPaso(); window.scrollTo({top:0}); }
+});
+
+function equipoDesdeWizard(){
+  var miembros=ORDEN_TIPOS.map(function(t){
+    var p=PERSONAS[t][wizard.sel[t]];
+    return {foto:p.foto, nombre:p.nombre, rol:p.rol, don:p.don, tools:p.tools, poder:p.poder, tipo:t};
+  });
+  return {icono:"🛡️", nombre:"Tu equipo de sabios", lema:"", miembros:miembros, animal:ANIMALES[wizard.sel.genios]};
+}
+
+function renderResumen(){
+  $("wizard-paso").style.display="none";
+  $("wizard-resumen").style.display="block";
+  var eq=equipoDesdeWizard();
+  var html="";
+  eq.miembros.forEach(function(m){ html+=cartaSabio(m, true); });
+  $("resumen-cartas").innerHTML=html;
+  $("resumen-animal").innerHTML='<div class="a-foto">'+eq.animal.foto+'</div><div><span class="a-tag">🐾 Tu animal guardián</span><br><b>'+eq.animal.nombre+'</b><p>'+eq.animal.desc+' <b>En el juego:</b> 1 vez por partida te regala una reflexión corta. 💭</p></div>';
+}
+$("resumen-atras").addEventListener("click", function(){ renderPaso(); window.scrollTo({top:0}); });
+$("resumen-reiniciar").addEventListener("click", function(){ wizard.paso=0; wizard.sel={}; renderPaso(); window.scrollTo({top:0}); });
+$("btn-comenzar").addEventListener("click", function(){ iniciarJuego(equipoDesdeWizard()); });
+
+/* ================= JUEGO ================= */
+function iniciarJuego(eq){
+  state.equipo=eq;
+  state.conteos={genios:0,magos:0,empresarios:0,apostoles:0,profetas:0};
+  state.elegidas={}; state.equipo.miembros.forEach(function(m){ state.elegidas[m.nombre]=0; });
+  state.score=0; state.idx=0; state.animalUsado=false;
+  var cotidianosNegativos=PROBLEMAS.filter(function(p){return p.negativo===true});
+  state.lista=shuffle(shuffle(cotidianosNegativos).slice(0,5).concat(shuffle(PROBLEMAS_RETOS).slice(0,5)));
+  $("screen-select").style.display="none"; $("screen-final").style.display="none"; $("screen-game").style.display="block";
+  window.scrollTo({top:0});
+  nuevoProblema();
+}
+
+function renderEquipo(){
+  var html="";
+  state.equipo.miembros.forEach(function(m){
+    var n=state.elegidas[m.nombre];
+    html+='<div class="sabio"><div class="retrato">'+m.foto+'</div><b>'+m.nombre+'</b>'
+      +'<span class="tipo-chip t-'+m.tipo+'">'+TIPOS[m.tipo].icono+' '+TIPOS[m.tipo].nombre+'</span>'
+      +'<div class="elegidas'+(n===0?" cero":"")+'">'+(n===0?"Aún no lo eliges":"✔ Elegido "+n+(n===1?" vez":" veces"))+'</div></div>';
+  });
+  $("sabios").innerHTML=html;
+  var ab=$("animal-btn");
+  ab.textContent=state.equipo.animal.foto+" Mirada de "+state.equipo.animal.nombre.split(",")[0]+": una reflexión corta (1 vez) 💭";
+  ab.disabled = state.animalUsado || state.respondida;
+  var lider=liderActual();
+  $("hud-lider").textContent = lider ? TIPOS[lider].icono+" "+TIPOS[lider].habilidad : "—";
+}
+
+function nuevoProblema(){
+  state.respondida=false;
+  var p=state.lista[state.idx];
+  $("hud-score").textContent=state.score;
+  $("hud-q").textContent=(state.idx+1)+" / "+state.lista.length;
+  $("hud-team").textContent=state.equipo.icono;
+  $("barra-progreso").style.width=(state.idx/state.lista.length*100)+"%";
+  $("etapa-txt").textContent="🧩 Problema "+(state.idx+1)+" de "+state.lista.length;
+  $("escena").innerHTML=ESCENAS[p.esc]||"";
+  $("tag-cat").textContent=p.cat;
+  var tt=$("tag-tipo");
+  if(p.tipo==="reto"){ tt.textContent="⭐ Gran desafío · "+p.fuente; tt.className="tag reto"; }
+  else{ tt.textContent="🌱 Problema de la vida"; tt.className="tag vida"; }
+  $("pregunta").textContent=p.titulo;
+  $("situacion").textContent=p.texto;
+  $("pista-box").className="pista-box"; $("pista-box").textContent="";
+  var fb=$("feedback"); fb.className="feedback"; fb.innerHTML="";
+  $("btn-siguiente").className="btn-siguiente";
+  var opciones=shuffle(state.equipo.miembros.map(function(m){
+    return {miembro:m, tipo:m.tipo, texto:p.sol[m.tipo]};
+  }));
+  state.opcionesActual=opciones;
+  var html="";
+  opciones.forEach(function(o,i){
+    html+='<button class="opcion" data-i="'+i+'"><span class="sol-head"><span class="sol-foto r-'+o.tipo+'">'+o.miembro.foto+'</span><span><span class="sol-nombre">'+o.miembro.nombre+'</span> <span class="sol-tools">'+iconosTools(o.miembro)+'</span><br><span class="tipo-chip t-'+o.tipo+'">'+TIPOS[o.tipo].icono+' '+TIPOS[o.tipo].nombre+' · '+o.miembro.don+'</span></span></span><span class="sol-txt">“'+o.texto+'”</span></button>';
+  });
+  $("opciones").innerHTML=html;
+  var ops=$("opciones").querySelectorAll(".opcion");
+  for(var i=0;i<ops.length;i++){ ops[i].addEventListener("click",function(){ responder(parseInt(this.getAttribute("data-i"))) }); }
+  renderEquipo();
+}
+
+function usarAnimal(){
+  if(state.animalUsado || state.respondida) return;
+  var p=state.lista[state.idx];
+  var pb=$("pista-box");
+  pb.textContent=state.equipo.animal.foto+" "+state.equipo.animal.nombre+" te dice: "+p.reflexion;
+  pb.className="pista-box ver";
+  state.animalUsado=true;
+  renderEquipo();
+}
+$("animal-btn").addEventListener("click", usarAnimal);
+
+function responder(i){
+  if(state.respondida) return;
+  state.respondida=true;
+  var o=state.opcionesActual[i];
+  var ops=$("opciones").querySelectorAll(".opcion");
+  ops.forEach(function(el,j){ el.disabled=true; if(j===i) el.classList.add("elegida"); });
+  var primeraVez = state.conteos[o.tipo]===0;
+  state.conteos[o.tipo]++;
+  state.elegidas[o.miembro.nombre]++;
+  var pts=100 + (primeraVez?25:0);
+  state.score+=pts;
+  var T=TIPOS[o.tipo];
+  var cierre=CIERRES[o.tipo][state.idx % CIERRES[o.tipo].length];
+  var fb=$("feedback");
+  fb.className="feedback ok";
+  fb.innerHTML="✅ <b>¡Resuelto a tu manera! +"+pts+" puntos</b>"+(primeraVez?" (🌟 +25 por probar un estilo nuevo)":"")
+    +'<div class="voz">'+o.miembro.foto+' <b>'+o.miembro.nombre+':</b> “'+cierre+'”</div>'
+    +'<span class="hab-chip">🔍 Ejercitaste: '+T.habilidad+'</span>';
+  $("hud-score").textContent=state.score;
+  $("barra-progreso").style.width=((state.idx+1)/state.lista.length*100)+"%";
+  var bs=$("btn-siguiente");
+  bs.textContent = state.idx+1>=state.lista.length ? "Descubrir mis habilidades 🧭" : "Siguiente problema →";
+  bs.className="btn-siguiente ver";
+  renderEquipo();
+}
+
+$("btn-siguiente").addEventListener("click", function(){
+  state.idx++;
+  if(state.idx>=state.lista.length){ mostrarFinal(); return; }
+  nuevoProblema();
+});
+
+function mostrarFinal(){
+  $("screen-game").style.display="none"; $("screen-final").style.display="block";
+  window.scrollTo({top:0});
+  var ordenados=ORDEN_TIPOS.slice().sort(function(a,b){ return state.conteos[b]-state.conteos[a]; });
+  var lider=ordenados[0], segundo=ordenados[1];
+  var L=TIPOS[lider], S=TIPOS[segundo];
+  var tiposUsados=ORDEN_TIPOS.filter(function(t){ return state.conteos[t]>0; }).length;
+  $("final-titulo").textContent="¡"+L.titulo+"!";
+  $("final-score").textContent=state.score+" pts";
+  $("final-ok").textContent=state.lista.length+"/"+state.lista.length;
+  $("final-lider").textContent=L.icono+" "+L.habilidad;
+  $("final-tipos").textContent=tiposUsados+" de 5";
+  $("final-frase").innerHTML="Tu habilidad principal es <b>"+L.habilidad+"</b> "+L.icono+". "+L.desc
+    +" Y te apoya tu <b>"+S.habilidad.toLowerCase()+"</b> "+S.icono+". "
+    +(tiposUsados>=4 ? "Usaste casi todos los estilos: eres versátil y te adaptas a cada problema. 🎨" : "La próxima vez prueba más estilos: quizá tienes habilidades dormidas. 🌱");
+  var barras="";
+  ordenados.forEach(function(t){
+    var T=TIPOS[t], n=state.conteos[t], pct=Math.round(n/state.lista.length*100);
+    barras+='<div class="perfil-fila"><div class="pf-head"><span>'+T.icono+' '+T.habilidad+'</span><span class="n">'+n+' de '+state.lista.length+' · '+pct+'%</span></div><div class="perfil-barra"><i class="pb-'+t+'" style="width:'+Math.max(pct,4)+'%"></i></div></div>';
+  });
+  $("perfil-barras").innerHTML=barras;
+  var res="🛡️ <b>Así te acompañó tu equipo:</b><br>"+state.equipo.miembros.map(function(m){
+    return m.foto+" "+m.nombre+" — elegido "+state.elegidas[m.nombre]+(state.elegidas[m.nombre]===1?" vez":" veces");
+  }).join("<br>");
+  res+="<br>🐾 "+state.equipo.animal.nombre+": "+(state.animalUsado?"te regaló su reflexión ✔️":"guardó su reflexión para otra ocasión");
+  $("resumen-niveles").innerHTML=res;
+  var hab=L.habilidad.charAt(0).toLowerCase()+L.habilidad.slice(1);
+  $("inspira-intro").innerHTML="Tu <b>"+hab+"</b> "+L.icono+" es una herramienta real. Mira lo que puedes lograr con ella: 👇";
+  var filas="";
+  ORDEN_TIPOS.forEach(function(t){
+    var T=TIPOS[t];
+    filas+='<div class="inspira-fila'+(t===lider?" lider":"")+'"><div class="i-foto r-'+t+'">'+T.icono+'</div>'
+      +'<p><b>Como '+T.nombre.toLowerCase()+'</b>'+(t===lider?'<span class="lider-chip">⭐ Tu área líder</span>':"")
+      +'<br>Puedes '+PUEDES[t]+'</p></div>';
+  });
+  $("inspira-lista").innerHTML=filas;
+  $("inspira-animal").innerHTML="Y no caminas solo: "+state.equipo.animal.foto+" <b>"+state.equipo.animal.nombre+"</b> va contigo. "+state.equipo.animal.desc+" Tu don crece cuando lo pones al servicio de los demás. 🌱";
+}
+$("btn-otra").addEventListener("click", function(){ iniciarJuego(state.equipo); });
+function cambiar(){ $("screen-game").style.display="none"; $("screen-final").style.display="none"; $("screen-select").style.display="block"; wizard.paso=0; wizard.sel={}; renderPaso(); window.scrollTo({top:0}); }
+$("btn-cambiar").addEventListener("click", cambiar);
+$("btn-cambiar2").addEventListener("click", cambiar);
+
+renderPaso();
+</script>
+</body>
+</html>
